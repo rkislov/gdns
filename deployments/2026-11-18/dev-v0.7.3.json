@@ -1,0 +1,254 @@
+{
+  "commit": "v0.7.3",
+  "build_tags": "gdns_udp_addrport",
+  "old_sha256": "cb9851bcd8db5b3b1b249b14901f9e3b355c86b2f7d16e98fed9cc8069731770",
+  "new_sha256": "a2205a0befa8d8fd1a158085af7be36332bdda191e058426dabbf2e123cd8807",
+  "backup": "/var/backups/gdns/20261118T162829Z-v0.7.3",
+  "before": [
+    {
+      "transport": "udp",
+      "name": "example.com",
+      "type": "A",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "tcp",
+      "name": "example.com",
+      "type": "A",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "udp",
+      "name": "cloudflare.com",
+      "type": "A",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "tcp",
+      "name": "cloudflare.com",
+      "type": "AAAA",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "tcp",
+      "name": "cloudflare.com",
+      "type": "DNSKEY",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "udp",
+      "name": "dnssec-failed.org",
+      "type": "A",
+      "cd": false,
+      "rcode": "SERVFAIL",
+      "ad": false,
+      "answer_count": 0
+    },
+    {
+      "transport": "udp",
+      "name": "dnssec-failed.org",
+      "type": "A",
+      "cd": true,
+      "rcode": "NOERROR",
+      "ad": false,
+      "answer_count": 2
+    },
+    {
+      "transport": "udp",
+      "name": "gdns-validation-missing-20261118.cloudflare.com",
+      "type": "A",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 0
+    },
+    {
+      "transport": "dot",
+      "name": "cloudflare.com",
+      "rcode": 0,
+      "ad": true,
+      "answer_count": 3,
+      "tls_verified": true
+    },
+    {
+      "transport": "dot",
+      "name": "dnssec-failed.org",
+      "rcode": 2,
+      "ad": false,
+      "answer_count": 0,
+      "tls_verified": true
+    },
+    {
+      "transport": "doh",
+      "name": "cloudflare.com",
+      "rcode": 0,
+      "ad": true,
+      "answer_count": 3,
+      "tls_verified": true
+    },
+    {
+      "transport": "doh",
+      "name": "dnssec-failed.org",
+      "rcode": 2,
+      "ad": false,
+      "answer_count": 0,
+      "tls_verified": true
+    }
+  ],
+  "after": [
+    {
+      "transport": "udp",
+      "name": "example.com",
+      "type": "A",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "tcp",
+      "name": "example.com",
+      "type": "A",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "udp",
+      "name": "cloudflare.com",
+      "type": "A",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "tcp",
+      "name": "cloudflare.com",
+      "type": "AAAA",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "tcp",
+      "name": "cloudflare.com",
+      "type": "DNSKEY",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 3
+    },
+    {
+      "transport": "udp",
+      "name": "dnssec-failed.org",
+      "type": "A",
+      "cd": false,
+      "rcode": "SERVFAIL",
+      "ad": false,
+      "answer_count": 0
+    },
+    {
+      "transport": "udp",
+      "name": "dnssec-failed.org",
+      "type": "A",
+      "cd": true,
+      "rcode": "NOERROR",
+      "ad": false,
+      "answer_count": 2
+    },
+    {
+      "transport": "udp",
+      "name": "gdns-validation-missing-20261118.cloudflare.com",
+      "type": "A",
+      "cd": false,
+      "rcode": "NOERROR",
+      "ad": true,
+      "answer_count": 0
+    },
+    {
+      "transport": "dot",
+      "name": "cloudflare.com",
+      "rcode": 0,
+      "ad": true,
+      "answer_count": 3,
+      "tls_verified": true
+    },
+    {
+      "transport": "dot",
+      "name": "dnssec-failed.org",
+      "rcode": 2,
+      "ad": false,
+      "answer_count": 0,
+      "tls_verified": true
+    },
+    {
+      "transport": "doh",
+      "name": "cloudflare.com",
+      "rcode": 0,
+      "ad": true,
+      "answer_count": 3,
+      "tls_verified": true
+    },
+    {
+      "transport": "doh",
+      "name": "dnssec-failed.org",
+      "rcode": 2,
+      "ad": false,
+      "answer_count": 0,
+      "tls_verified": true
+    }
+  ],
+  "version": "gdns 0.7.3 (eda553e; 2026-11-18T16:17:15Z)",
+  "feeds": {
+    "before": [
+      {
+        "id": 0,
+        "updated": "2026-11-18T03:55:49.200639953Z",
+        "interval_minutes": 60
+      }
+    ],
+    "after": [
+      {
+        "id": 0,
+        "count": 182485,
+        "updated": "2026-11-18T16:28:33.106047387Z",
+        "next_refresh": "2026-11-18T17:28:45Z",
+        "last_attempt": "2026-11-18T16:28:45Z",
+        "failed": false,
+        "running": false
+      }
+    ],
+    "interval_minutes": 60,
+    "automatic_refresh_observed": true,
+    "manual_refresh_called": false
+  },
+  "steady_state": {
+    "transport": "udp",
+    "name": "cloudflare.com",
+    "type": "A",
+    "cd": false,
+    "rcode": "NOERROR",
+    "ad": true,
+    "answer_count": 3
+  },
+  "service": "MainPID=1768399\nNRestarts=0\nActiveState=active",
+  "status": "success"
+}

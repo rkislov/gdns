@@ -29,3 +29,24 @@ the configured certificate and hostname dev.kislovs.ru. Web root returned HTTP
 This records functional post-deployment checks, not a new production load test.
 Historical benchmark notes saying production was unchanged refer to the period
 before this explicitly requested deployment.
+
+## Published v0.7.3 installed
+
+The official Linux amd64 release archive was verified against SHA256SUMS and
+its binary installed as `/usr/bin/gdns`, retaining the existing systemd unit,
+configuration and database. Version: `gdns 0.7.3 (eda553e; 2026-11-18T16:17:15Z)`.
+Binary SHA256: `a2205a0befa8d8fd1a158085af7be36332bdda191e058426dabbf2e123cd8807`.
+
+Pre/post checks passed for UDP/TCP, validated A/AAAA/DNSKEY, bogus-signature
+SERVFAIL, CD bypass, signed negative answers, DoH/DoT with TLS verification,
+and web availability. The service remains active with zero automatic restarts.
+
+The previous performance build did not expose the feed scheduler. The existing
+60-minute interval survived in the database and was recognized by v0.7.3; no
+schedule adjustment or manual refresh was necessary. A real automatic update
+completed at 19:28:45 MSK, loading 182,485 domains; next refresh 20:28:45 MSK.
+No feed errors occurred. This observes an automatic refresh and the next hourly
+deadline, not two consecutive hour-separated executions.
+
+The previous binary and stopped-service state were backed up at
+`/var/backups/gdns/20261118T162829Z-v0.7.3`. Details without credentials: [deployment record](dev-v0.7.3.json).
