@@ -14,6 +14,7 @@ import (
 	"net/netip"
 	"os"
 	"sync/atomic"
+	"syscall"
 	"time"
 )
 
@@ -31,8 +32,10 @@ func (p *udpPacketPeer) String() string  { return p.addr.String() }
 
 type packetUDPConn struct {
 	*net.UDPConn
-	writer *net.UDPConn
-	next   atomic.Uint32
+	writer            *net.UDPConn
+	next              atomic.Uint32
+	raw               syscall.RawConn
+	writeDeadlineUsed atomic.Bool
 }
 
 // A second poll descriptor shares the same socket and source address, but has
@@ -70,6 +73,9 @@ func (c *packetUDPConn) Close() error {
 	return err
 }
 func (c *packetUDPConn) SetWriteDeadline(t time.Time) error {
+	if directUDPWrite && !t.IsZero() {
+		c.writeDeadlineUsed.Store(true)
+	}
 	err := c.UDPConn.SetWriteDeadline(t)
 	if c.writer != nil {
 		err = errors.Join(err, c.writer.SetWriteDeadline(t))
@@ -91,6 +97,9 @@ func wrapUDPPacketConn(conn net.PacketConn) net.PacketConn {
 		return conn
 	}
 	wrapped := &packetUDPConn{UDPConn: udp}
+	if directUDPWrite {
+		wrapped.raw, _ = udp.SyscallConn()
+	}
 	if parallelUDPWriter {
 		wrapped.writer = duplicateUDPWriter(udp)
 	}
@@ -125,6 +134,9 @@ func (c *packetUDPConn) WriteTo(b []byte, addr net.Addr) (int, error) {
 		writer = c.writer
 	}
 	if peer, ok := addr.(*udpPacketPeer); ok {
+		if n, ok := tryDirectUDPWrite(c, b, peer); ok {
+			return n, nil
+		}
 		n, _, err := writer.WriteMsgUDPAddrPort(b, peer.replyControl, peer.remote)
 		return n, err
 	}

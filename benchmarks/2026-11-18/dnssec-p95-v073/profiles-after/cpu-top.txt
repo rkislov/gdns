@@ -1,0 +1,44 @@
+File: candidate-profile
+Build ID: 41939cf975de7c7b4f9ac7658a6a3ba1fa689bd5
+Type: cpu
+Time: 2026-11-18 19:39:04 MSK
+Duration: 8s, Total samples = 6.72s (83.96%)
+Showing nodes accounting for 4.32s, 64.29% of 6.72s total
+Dropped 325 nodes (cum <= 0.03s)
+Showing top 35 nodes out of 267
+      flat  flat%   sum%        cum   cum%
+     1.79s 26.64% 26.64%      1.79s 26.64%  internal/runtime/syscall/linux.Syscall6
+     0.47s  6.99% 33.63%      0.47s  6.99%  p256MulInternal
+     0.20s  2.98% 36.61%      0.20s  2.98%  p256SqrInternal
+     0.16s  2.38% 38.99%      0.17s  2.53%  runtime.step
+     0.14s  2.08% 41.07%      0.59s  8.78%  crypto/internal/fips140/nistec.p256PointDoubleAsm
+     0.14s  2.08% 43.15%      0.14s  2.08%  runtime.futex
+     0.10s  1.49% 44.64%      0.10s  1.49%  crypto/internal/fips140/nistec.p256Sqr
+     0.09s  1.34% 45.98%      0.09s  1.34%  crypto/internal/fips140/nistec.p256SelectAffine
+     0.08s  1.19% 47.17%      0.08s  1.19%  crypto/internal/fips140/nistec.p256OrdSqr
+     0.08s  1.19% 48.36%      0.29s  4.32%  runtime.pcvalue
+     0.08s  1.19% 49.55%      0.08s  1.19%  runtime.spanClass.sizeclass (inline)
+     0.07s  1.04% 50.60%      0.24s  3.57%  runtime.(*unwinder).resolveInternal
+     0.07s  1.04% 51.64%      0.37s  5.51%  runtime.newobject
+     0.07s  1.04% 52.68%      0.07s  1.04%  runtime.nextFreeFast (inline)
+     0.06s  0.89% 53.57%      0.07s  1.04%  runtime.findfunc
+     0.06s  0.89% 54.46%      0.06s  0.89%  runtime.memmove
+     0.05s  0.74% 55.21%      0.05s  0.74%  p256SubInternal
+     0.04s   0.6% 55.80%      0.23s  3.42%  crypto/internal/fips140/nistec.p256PointAddAsm
+     0.04s   0.6% 56.40%      0.05s  0.74%  github.com/miekg/dns.packDomainName
+     0.04s   0.6% 56.99%      0.04s   0.6%  net/netip.AddrFrom4
+     0.04s   0.6% 57.59%      0.04s   0.6%  runtime.(*mspan).writeHeapBitsSmall
+     0.04s   0.6% 58.18%      0.05s  0.74%  runtime.casgstatus
+     0.04s   0.6% 58.78%      0.04s   0.6%  runtime.memclrNoHeapPointers
+     0.04s   0.6% 59.38%      0.04s   0.6%  runtime.nanotime (inline)
+     0.03s  0.45% 59.82%      0.26s  3.87%  gdns/internal/core.(*cache).getReply
+     0.03s  0.45% 60.27%      0.96s 14.29%  gdns/internal/core.writeUDPReply
+     0.03s  0.45% 60.71%      0.07s  1.04%  github.com/miekg/dns.(*RRSIG).copy
+     0.03s  0.45% 61.16%      0.16s  2.38%  github.com/miekg/dns.UnpackDomainName
+     0.03s  0.45% 61.61%      0.06s  0.89%  runtime.(*stkframe).getStackMap
+     0.03s  0.45% 62.05%      0.68s 10.12%  runtime.mallocgc
+     0.03s  0.45% 62.50%      0.06s  0.89%  runtime.mallocgcSmallScanNoHeaderSC4
+     0.03s  0.45% 62.95%      0.05s  0.74%  runtime.mapaccess2_faststr
+     0.03s  0.45% 63.39%      0.22s  3.27%  runtime.netpoll
+     0.03s  0.45% 63.84%      0.05s  0.74%  runtime.scanObjectSmall
+     0.03s  0.45% 64.29%      0.37s  5.51%  runtime.tracebackPCs

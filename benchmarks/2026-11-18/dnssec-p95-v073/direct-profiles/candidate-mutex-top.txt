@@ -1,0 +1,43 @@
+File: candidate-profile
+Build ID: 14df2cb6af18124af725020c1eed4584f93dbd8f
+Type: delay
+Time: 2026-11-18 19:49:28 MSK
+Showing nodes accounting for 100.99ms, 100% of 100.99ms total
+Dropped 94 nodes (cum <= 0.50ms)
+      flat  flat%   sum%        cum   cum%
+      96ms 95.07% 95.07%       96ms 95.07%  sync.(*Mutex).Unlock (partial-inline)
+    2.61ms  2.59% 97.65%     2.61ms  2.59%  runtime.unlock (inline)
+    1.56ms  1.55% 99.20%     2.47ms  2.45%  sync.(*RWMutex).Unlock
+    0.81ms   0.8%   100%     0.81ms   0.8%  sync.(*RWMutex).RUnlock (inline)
+         0     0%   100%    98.54ms 97.58%  gdns/internal/core.(*Engine).AnswerAs
+         0     0%   100%    98.54ms 97.58%  gdns/internal/core.(*Engine).Resolve
+         0     0%   100%    21.26ms 21.05%  gdns/internal/core.(*Engine).Resolve.func2
+         0     0%   100%    98.55ms 97.58%  gdns/internal/core.(*Engine).ServeDNS
+         0     0%   100%    98.55ms 97.58%  gdns/internal/core.(*Engine).ServeDNSAs
+         0     0%   100%    21.24ms 21.03%  gdns/internal/dnssec.(*Validator).Validate
+         0     0%   100%    21.24ms 21.03%  gdns/internal/dnssec.(*validationRun).answer
+         0     0%   100%     0.71ms   0.7%  gdns/internal/dnssec.(*validationRun).buildState
+         0     0%   100%    21.24ms 21.03%  gdns/internal/dnssec.(*validationRun).state
+         0     0%   100%     3.18ms  3.15%  gdns/internal/dnssec.(*validationRun).state.func1
+         0     0%   100%    98.55ms 97.58%  gdns/internal/transport.udpHandler.func1
+         0     0%   100%    98.55ms 97.58%  github.com/miekg/dns.(*Server).serveDNS
+         0     0%   100%    98.37ms 97.41%  github.com/miekg/dns.(*Server).serveUDP.gowrap2
+         0     0%   100%    98.55ms 97.58%  github.com/miekg/dns.(*Server).serveUDPPacket
+         0     0%   100%    98.55ms 97.58%  github.com/miekg/dns.HandlerFunc.ServeDNS
+         0     0%   100%    98.54ms 97.58%  golang.org/x/sync/singleflight.(*Group).Do
+         0     0%   100%    96.42ms 95.48%  golang.org/x/sync/singleflight.(*Group).doCall
+         0     0%   100%    80.12ms 79.34%  golang.org/x/sync/singleflight.(*Group).doCall.func1
+         0     0%   100%    21.26ms 21.05%  golang.org/x/sync/singleflight.(*Group).doCall.func2
+         0     0%   100%     1.57ms  1.55%  runtime.findRunnable
+         0     0%   100%     0.59ms  0.58%  runtime.forEachP (inline)
+         0     0%   100%     0.59ms  0.58%  runtime.forEachP.func1
+         0     0%   100%     0.59ms  0.58%  runtime.forEachPInternal
+         0     0%   100%     0.69ms  0.68%  runtime.gcBgMarkWorker
+         0     0%   100%     0.69ms  0.68%  runtime.gcMarkDone
+         0     0%   100%     0.65ms  0.64%  runtime.goexit0
+         0     0%   100%     0.75ms  0.75%  runtime.injectglist
+         0     0%   100%     0.67ms  0.66%  runtime.injectglist.func1
+         0     0%   100%     1.56ms  1.55%  runtime.mcall
+         0     0%   100%     0.92ms  0.91%  runtime.park_m
+         0     0%   100%     1.57ms  1.55%  runtime.schedule
+         0     0%   100%     0.97ms  0.96%  runtime.systemstack

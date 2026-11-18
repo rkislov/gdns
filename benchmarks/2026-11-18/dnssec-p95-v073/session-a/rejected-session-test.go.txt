@@ -1,0 +1,141 @@
+// Copyright 2026 Кислов Роман Сергеевич
+// SPDX-License-Identifier: Apache-2.0
+package core
+
+import (
+	"context"
+	"github.com/miekg/dns"
+	"net"
+	"testing"
+	"time"
+)
+
+func sessionFixture(t *testing.T, wrong bool) (string, <-chan string) {
+	t.Helper()
+	conn, err := net.ListenPacket("udp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	peers := make(chan string, 16)
+	ready := make(chan struct{})
+	server := &dns.Server{PacketConn: conn, NotifyStartedFunc: func() { close(ready) }, Handler: dns.HandlerFunc(func(w dns.ResponseWriter, q *dns.Msg) {
+		peers <- w.RemoteAddr().String()
+		m := new(dns.Msg)
+		m.SetReply(q)
+		if wrong {
+			m.Question[0].Name = "wrong.example."
+		}
+		_ = w.WriteMsg(m)
+	})}
+	go func() { _ = server.ActivateAndServe() }()
+	<-ready
+	t.Cleanup(func() { _ = server.Shutdown() })
+	return conn.LocalAddr().String(), peers
+}
+func sessionQuery(t *testing.T, ctx context.Context, server, name string) error {
+	t.Helper()
+	q := new(dns.Msg)
+	q.SetQuestion(name, dns.TypeDS)
+	q.SetEdns0(1232, true)
+	budget := 2
+	_, err := exchange(ctx, q, []string{server}, &budget)
+	return err
+}
+func TestExchangeSessionReuseAndIsolation(t *testing.T) {
+	server, peers := sessionFixture(t, false)
+	s := new(exchangeSession)
+	defer s.close()
+	ctx := context.WithValue(context.Background(), exchangeSessionKey{}, s)
+	for _, name := range []string{"one.example.", "two.example."} {
+		if err := sessionQuery(t, ctx, server, name); err != nil {
+			t.Fatal(err)
+		}
+	}
+	first, second := <-peers, <-peers
+	if first != second {
+		t.Fatal("supporting queries did not reuse UDP socket")
+	}
+	other := new(exchangeSession)
+	defer other.close()
+	if err := sessionQuery(t, context.WithValue(context.Background(), exchangeSessionKey{}, other), server, "one.example."); err != nil {
+		t.Fatal(err)
+	}
+	if <-peers == first {
+		t.Fatal("separate resolutions shared a socket")
+	}
+	secondServer, _ := sessionFixture(t, false)
+	if err := sessionQuery(t, ctx, secondServer, "three.example."); err != nil {
+		t.Fatal(err)
+	}
+	if s.server != secondServer {
+		t.Fatal("upstream change was ignored")
+	}
+	s.close()
+	if s.conn != nil {
+		t.Fatal("socket leaked after close")
+	}
+}
+func TestExchangeSessionRejectsQuestionAndDeadline(t *testing.T) {
+	server, _ := sessionFixture(t, true)
+	s := new(exchangeSession)
+	defer s.close()
+	ctx := context.WithValue(context.Background(), exchangeSessionKey{}, s)
+	if sessionQuery(t, ctx, server, "one.example.") == nil {
+		t.Fatal("accepted wrong question")
+	}
+	if s.conn != nil {
+		t.Fatal("retained socket after invalid response")
+	}
+	expired, cancel := context.WithDeadline(ctx, time.Now().Add(-time.Second))
+	defer cancel()
+	if sessionQuery(t, expired, server, "one.example.") == nil {
+		t.Fatal("ignored expired context")
+	}
+	if s.conn != nil {
+		t.Fatal("opened socket for expired context")
+	}
+}
+
+func TestExchangeSessionTCPFallback(t *testing.T) {
+	tcp, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	udp, err := net.ListenPacket("udp", tcp.Addr().String())
+	if err != nil {
+		tcp.Close()
+		t.Fatal(err)
+	}
+	readyUDP, readyTCP := make(chan struct{}), make(chan struct{})
+	us := &dns.Server{PacketConn: udp, NotifyStartedFunc: func() { close(readyUDP) }, Handler: dns.HandlerFunc(func(w dns.ResponseWriter, q *dns.Msg) {
+		m := new(dns.Msg)
+		m.SetReply(q)
+		m.Truncated = true
+		_ = w.WriteMsg(m)
+	})}
+	ts := &dns.Server{Listener: tcp, NotifyStartedFunc: func() { close(readyTCP) }, Handler: dns.HandlerFunc(func(w dns.ResponseWriter, q *dns.Msg) {
+		m := new(dns.Msg)
+		m.SetReply(q)
+		rr, _ := dns.NewRR(q.Question[0].Name + " 60 IN A 192.0.2.7")
+		m.Answer = []dns.RR{rr}
+		_ = w.WriteMsg(m)
+	})}
+	go func() { _ = us.ActivateAndServe() }()
+	go func() { _ = ts.ActivateAndServe() }()
+	<-readyUDP
+	<-readyTCP
+	defer us.Shutdown()
+	defer ts.Shutdown()
+	session := new(exchangeSession)
+	defer session.close()
+	ctx := context.WithValue(context.Background(), exchangeSessionKey{}, session)
+	q := new(dns.Msg)
+	q.SetQuestion("fallback.example.", dns.TypeA)
+	for i := 0; i < 2; i++ {
+		budget := 2
+		m, err := exchange(ctx, q, []string{tcp.Addr().String()}, &budget)
+		if err != nil || m == nil || m.Truncated || len(m.Answer) != 1 {
+			t.Fatalf("TCP fallback: %v %v", m, err)
+		}
+	}
+}

@@ -1,0 +1,14 @@
+File: candidate-profile
+Build ID: 14df2cb6af18124af725020c1eed4584f93dbd8f
+Type: delay
+Time: 2026-11-18 19:49:28 MSK
+Showing nodes accounting for 18.98s, 99.28% of 19.12s total
+Dropped 24 nodes (cum <= 0.10s)
+      flat  flat%   sum%        cum   cum%
+    18.98s 99.28% 99.28%     18.98s 99.28%  runtime.selectgo
+         0     0% 99.28%         5s 26.14%  gdns/internal/telemetry.(*Monitor).Run
+         0     0% 99.28%      6.99s 36.55%  gdns/internal/web.(*Server).RunFeeds
+         0     0% 99.28%         7s 36.59%  gdns/internal/web.(*Server).RunSecondaries
+         0     0% 99.28%         7s 36.59%  main.run.func6
+         0     0% 99.28%      6.99s 36.55%  main.run.func7
+         0     0% 99.28%         5s 26.14%  main.run.gowrap4

@@ -10,7 +10,7 @@ export VERSION
 mkdir -p dist
 for ARCH in amd64 arm64; do
   export ARCH
-  CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" go build -tags gdns_udp_addrport -trimpath \
+  CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" go build -tags gdns_udp_addrport,gdns_udp_direct -trimpath \
     -ldflags="-s -w -X main.version=$VERSION -X main.commit=$COMMIT -X main.buildDate=$BUILD_DATE" \
     -o "dist/gdns_linux_$ARCH" ./cmd/gdns
   stage=$(mktemp -d)

@@ -1,0 +1,43 @@
+File: candidate-profile
+Build ID: 41939cf975de7c7b4f9ac7658a6a3ba1fa689bd5
+Type: delay
+Time: 2026-11-18 19:39:12 MSK
+Showing nodes accounting for 9114.23us, 100% of 9114.23us total
+Dropped 53 nodes (cum <= 45.57us)
+Showing top 35 nodes out of 112
+      flat  flat%   sum%        cum   cum%
+ 7267.98us 79.74% 79.74%  7267.98us 79.74%  runtime.unlock (inline)
+ 1722.36us 18.90% 98.64%  1722.36us 18.90%  sync.(*Mutex).Unlock (partial-inline)
+  123.89us  1.36%   100%   353.37us  3.88%  sync.(*RWMutex).Unlock
+         0     0%   100%  4344.61us 47.67%  gdns/internal/core.(*Engine).AnswerAs
+         0     0%   100%  4344.61us 47.67%  gdns/internal/core.(*Engine).Resolve
+         0     0%   100%  4342.58us 47.65%  gdns/internal/core.(*Engine).Resolve.func2
+         0     0%   100%  2248.47us 24.67%  gdns/internal/core.(*Engine).Resolve.func2.2
+         0     0%   100%  4369.94us 47.95%  gdns/internal/core.(*Engine).ServeDNS
+         0     0%   100%  4369.94us 47.95%  gdns/internal/core.(*Engine).ServeDNSAs
+         0     0%   100%   118.92us  1.30%  gdns/internal/core.(*cache).put
+         0     0%   100%   118.92us  1.30%  gdns/internal/core.(*cache).put.deferwrap1
+         0     0%   100%  2387.76us 26.20%  gdns/internal/core.(*exchangeSession).exchange
+         0     0%   100%  2387.76us 26.20%  gdns/internal/core.exchange
+         0     0%   100%  2387.76us 26.20%  gdns/internal/core.lookup
+         0     0%   100%  3974.37us 43.61%  gdns/internal/dnssec.(*Validator).Validate
+         0     0%   100%  3974.37us 43.61%  gdns/internal/dnssec.(*validationRun).answer
+         0     0%   100%  2248.47us 24.67%  gdns/internal/dnssec.(*validationRun).buildState
+         0     0%   100%  2248.47us 24.67%  gdns/internal/dnssec.(*validationRun).query
+         0     0%   100%  3974.37us 43.61%  gdns/internal/dnssec.(*validationRun).state
+         0     0%   100%  2482.92us 27.24%  gdns/internal/dnssec.(*validationRun).state.func1
+         0     0%   100%   246.78us  2.71%  gdns/internal/transport.(*packetUDPConn).ReadFrom
+         0     0%   100%  4399.19us 48.27%  gdns/internal/transport.udpHandler.func1
+         0     0%   100%  2387.76us 26.20%  github.com/miekg/dns.(*Client).ExchangeWithConnContext
+         0     0%   100%   313.21us  3.44%  github.com/miekg/dns.(*Conn).Read
+         0     0%   100%   326.93us  3.59%  github.com/miekg/dns.(*Conn).ReadMsg
+         0     0%   100%   313.21us  3.44%  github.com/miekg/dns.(*Conn).ReadMsgHeader
+         0     0%   100%  2528.22us 27.74%  github.com/miekg/dns.(*Server).ActivateAndServe
+         0     0%   100%   246.78us  2.71%  github.com/miekg/dns.(*Server).readPacketConn
+         0     0%   100%  4399.19us 48.27%  github.com/miekg/dns.(*Server).serveDNS
+         0     0%   100%  2528.22us 27.74%  github.com/miekg/dns.(*Server).serveUDP
+         0     0%   100%  1846.25us 20.26%  github.com/miekg/dns.(*Server).serveUDP.gowrap2
+         0     0%   100%  4502.58us 49.40%  github.com/miekg/dns.(*Server).serveUDPPacket
+         0     0%   100%  4399.19us 48.27%  github.com/miekg/dns.HandlerFunc.ServeDNS
+         0     0%   100%   246.78us  2.71%  github.com/miekg/dns.defaultReader.ReadPacketConn
+         0     0%   100%  4344.01us 47.66%  golang.org/x/sync/singleflight.(*Group).Do

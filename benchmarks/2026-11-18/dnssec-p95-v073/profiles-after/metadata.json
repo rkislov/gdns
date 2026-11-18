@@ -1,0 +1,41 @@
+{
+  "baseline_commit": "75e50dc49338dda2430e1b6d76a63edb090b13bd",
+  "candidate_source": {
+    "candidate_tags": "gdns_udp_addrport",
+    "baseline_tags": "gdns_udp_addrport",
+    "baseline_commit": "75e50dc49338dda2430e1b6d76a63edb090b13bd",
+    "candidate_commit": "761fa5f2d0b9802c8acfe967231f50919f5e25c1",
+    "candidate_diff": "diff --git a/internal/core/resolver.go b/internal/core/resolver.go\nindex e0b12f7..095d373 100644\n--- a/internal/core/resolver.go\n+++ b/internal/core/resolver.go\n@@ -352,6 +352,11 @@ func (e *Engine) Resolve(ctx context.Context, q *dns.Msg, ip netip.Addr) (respon\n \t\tvalidate := s.validator != nil && !s.config.DNSSEC.Exempt(name) && (!q.CheckingDisabled || s.config.DNSSEC.IgnoreCD)\n \t\trequest.CheckingDisabled = q.CheckingDisabled || validate\n \t\trequest.SetEdns0(1232, do || validate)\n+\t\tif validate {\n+\t\t\tsession := new(exchangeSession)\n+\t\t\tdefer session.close()\n+\t\t\tctx = context.WithValue(ctx, exchangeSessionKey{}, session)\n+\t\t}\n \t\tbudget := 256\n \t\tanswer, err := lookup(ctx, request, s, z, &budget)\n \t\tif err == nil {\n@@ -485,7 +490,14 @@ func exchange(ctx context.Context, q *dns.Msg, servers []string, budget *int) (*\n \t\t}\n \t\t*budget--\n \t\tc := &dns.Client{Net: \"udp\", Timeout: 800 * time.Millisecond}\n-\t\tm, _, err := c.ExchangeContext(ctx, q, server)\n+\t\tvar m *dns.Msg\n+\t\tvar err error\n+\t\tsession, _ := ctx.Value(exchangeSessionKey{}).(*exchangeSession)\n+\t\tif session != nil {\n+\t\t\tm, _, err = session.exchange(ctx, q, server)\n+\t\t} else {\n+\t\t\tm, _, err = c.ExchangeContext(ctx, q, server)\n+\t\t}\n \t\tif err == nil && m.Truncated {\n \t\t\tc.Net = \"tcp\"\n \t\t\tm, _, err = c.ExchangeContext(ctx, q, server)\n@@ -496,6 +508,9 @@ func exchange(ctx context.Context, q *dns.Msg, servers []string, budget *int) (*\n \t\tif err == nil && m.Rcode != dns.RcodeServerFailure && m.Rcode != dns.RcodeRefused {\n \t\t\treturn m, nil\n \t\t}\n+\t\tif session != nil {\n+\t\t\tsession.close()\n+\t\t}\n \t\tlast = err\n \t\tif ctx.Err() != nil {\n \t\t\treturn nil, ctx.Err()\n",
+    "go_version": "go version go1.27.0 darwin/arm64",
+    "candidate_untracked_sources": {
+      "internal/core/exchange_session.go": "// Copyright 2026 \u041a\u0438\u0441\u043b\u043e\u0432 \u0420\u043e\u043c\u0430\u043d \u0421\u0435\u0440\u0433\u0435\u0435\u0432\u0438\u0447\n// SPDX-License-Identifier: Apache-2.0\npackage core\n\nimport (\n\t\"context\"\n\t\"github.com/miekg/dns\"\n\t\"sync\"\n\t\"time\"\n)\n\n// A session belongs to one resolution only, including its DNSSEC supporting\n// queries. It retains at most one connected UDP socket, never across clients,\n// routes or resolutions. Switching upstreams closes the previous socket.\ntype exchangeSession struct {\n\tmu     sync.Mutex\n\tconn   *dns.Conn\n\tserver string\n}\ntype exchangeSessionKey struct{}\n\nfunc (s *exchangeSession) close() {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\ts.closeLocked()\n}\nfunc (s *exchangeSession) closeLocked() {\n\tif s.conn != nil {\n\t\ts.conn.Close()\n\t\ts.conn = nil\n\t}\n\ts.server = \"\"\n}\nfunc (s *exchangeSession) exchange(ctx context.Context, q *dns.Msg, server string) (*dns.Msg, time.Duration, error) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\tif err := ctx.Err(); err != nil {\n\t\treturn nil, 0, err\n\t}\n\tclient := dns.Client{Net: \"udp\", Timeout: 800 * time.Millisecond}\n\tif s.server != server {\n\t\ts.closeLocked()\n\t}\n\tif s.conn == nil {\n\t\tconn, err := client.DialContext(ctx, server)\n\t\tif err != nil {\n\t\t\treturn nil, 0, err\n\t\t}\n\t\ts.conn = conn\n\t\ts.server = server\n\t}\n\tm, rtt, err := client.ExchangeWithConnContext(ctx, q, s.conn)\n\tif err != nil {\n\t\ts.closeLocked()\n\t}\n\treturn m, rtt, err\n}\n",
+      "internal/core/exchange_session_test.go": "// Copyright 2026 \u041a\u0438\u0441\u043b\u043e\u0432 \u0420\u043e\u043c\u0430\u043d \u0421\u0435\u0440\u0433\u0435\u0435\u0432\u0438\u0447\n// SPDX-License-Identifier: Apache-2.0\npackage core\n\nimport (\n\t\"context\"\n\t\"github.com/miekg/dns\"\n\t\"net\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc sessionFixture(t *testing.T, wrong bool) (string, <-chan string) {\n\tt.Helper()\n\tconn, err := net.ListenPacket(\"udp\", \"127.0.0.1:0\")\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tpeers := make(chan string, 16)\n\tready := make(chan struct{})\n\tserver := &dns.Server{PacketConn: conn, NotifyStartedFunc: func() { close(ready) }, Handler: dns.HandlerFunc(func(w dns.ResponseWriter, q *dns.Msg) {\n\t\tpeers <- w.RemoteAddr().String()\n\t\tm := new(dns.Msg)\n\t\tm.SetReply(q)\n\t\tif wrong {\n\t\t\tm.Question[0].Name = \"wrong.example.\"\n\t\t}\n\t\t_ = w.WriteMsg(m)\n\t})}\n\tgo func() { _ = server.ActivateAndServe() }()\n\t<-ready\n\tt.Cleanup(func() { _ = server.Shutdown() })\n\treturn conn.LocalAddr().String(), peers\n}\nfunc sessionQuery(t *testing.T, ctx context.Context, server, name string) error {\n\tt.Helper()\n\tq := new(dns.Msg)\n\tq.SetQuestion(name, dns.TypeDS)\n\tq.SetEdns0(1232, true)\n\tbudget := 2\n\t_, err := exchange(ctx, q, []string{server}, &budget)\n\treturn err\n}\nfunc TestExchangeSessionReuseAndIsolation(t *testing.T) {\n\tserver, peers := sessionFixture(t, false)\n\ts := new(exchangeSession)\n\tdefer s.close()\n\tctx := context.WithValue(context.Background(), exchangeSessionKey{}, s)\n\tfor _, name := range []string{\"one.example.\", \"two.example.\"} {\n\t\tif err := sessionQuery(t, ctx, server, name); err != nil {\n\t\t\tt.Fatal(err)\n\t\t}\n\t}\n\tfirst, second := <-peers, <-peers\n\tif first != second {\n\t\tt.Fatal(\"supporting queries did not reuse UDP socket\")\n\t}\n\tother := new(exchangeSession)\n\tdefer other.close()\n\tif err := sessionQuery(t, context.WithValue(context.Background(), exchangeSessionKey{}, other), server, \"one.example.\"); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif <-peers == first {\n\t\tt.Fatal(\"separate resolutions shared a socket\")\n\t}\n\tsecondServer, _ := sessionFixture(t, false)\n\tif err := sessionQuery(t, ctx, secondServer, \"three.example.\"); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif s.server != secondServer {\n\t\tt.Fatal(\"upstream change was ignored\")\n\t}\n\ts.close()\n\tif s.conn != nil {\n\t\tt.Fatal(\"socket leaked after close\")\n\t}\n}\nfunc TestExchangeSessionRejectsQuestionAndDeadline(t *testing.T) {\n\tserver, _ := sessionFixture(t, true)\n\ts := new(exchangeSession)\n\tdefer s.close()\n\tctx := context.WithValue(context.Background(), exchangeSessionKey{}, s)\n\tif sessionQuery(t, ctx, server, \"one.example.\") == nil {\n\t\tt.Fatal(\"accepted wrong question\")\n\t}\n\tif s.conn != nil {\n\t\tt.Fatal(\"retained socket after invalid response\")\n\t}\n\texpired, cancel := context.WithDeadline(ctx, time.Now().Add(-time.Second))\n\tdefer cancel()\n\tif sessionQuery(t, expired, server, \"one.example.\") == nil {\n\t\tt.Fatal(\"ignored expired context\")\n\t}\n\tif s.conn != nil {\n\t\tt.Fatal(\"opened socket for expired context\")\n\t}\n}\n"
+    }
+  },
+  "resolver_cpus": "0,1",
+  "client_cpus": "2",
+  "fixture_cpus": "2",
+  "workers": 2,
+  "resolver_procs": 2,
+  "dnssec": true,
+  "request_do": false,
+  "request_ad": true,
+  "fixture_shares_resolver_cpu": false,
+  "bind_comparison": false,
+  "implementations": [
+    "baseline-bin",
+    "candidate"
+  ],
+  "profiling": true,
+  "runner_sha256": "a620a5508f51f0aad8514fd7a925e0d98a76d145c7febab5dd1c4f081103e722",
+  "requested_mode": null,
+  "local_port_base": 22700,
+  "repeats": 1,
+  "seconds": 15,
+  "sha256": {
+    "baseline-bin": "d5aeb0d862895acf2141cbe786353971b91e3a408730d7b6b73656833e1a6096",
+    "candidate": "ceffb760d0d6e159efdbe9cd99c168c0f85444b8657e5680021da4f0814db389",
+    "load": "1899a73821b484288d2214b2bdf233a11c451de4d917ae855302d86c3a1a5fae",
+    "fixture": "433577197779464fc2a7f6cb27d64e2cfabb37054a116ba2f8f261f28b94eb12"
+  }
+}

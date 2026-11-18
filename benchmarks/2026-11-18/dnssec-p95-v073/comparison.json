@@ -1,0 +1,262 @@
+{
+  "session-a": {
+    "bind": {
+      "trials": 5,
+      "p95_ms": 9.474866,
+      "p95_range_ms": [
+        8.650838,
+        12.199159
+      ],
+      "qps": 4999.3000614965,
+      "sent": 250000,
+      "losses": 18,
+      "unique_p95_ms": 21.678507,
+      "repeated_p95_ms": 7.761636,
+      "all_dnssec_checks_pass": true
+    },
+    "baseline-bin": {
+      "trials": 5,
+      "p95_ms": 10.411542,
+      "p95_range_ms": [
+        8.487659,
+        22.485979
+      ],
+      "qps": 5000,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 18.408738,
+      "repeated_p95_ms": 9.00101,
+      "all_dnssec_checks_pass": true
+    },
+    "candidate": {
+      "trials": 5,
+      "p95_ms": 11.830242,
+      "p95_range_ms": [
+        9.416452,
+        19.679433
+      ],
+      "qps": 4997.601023570101,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 21.681376,
+      "repeated_p95_ms": 10.196698,
+      "all_dnssec_checks_pass": true
+    },
+    "checks": {
+      "full_trials": true,
+      "twenty_percent_lower_than_bind": false,
+      "lower_than_v073": false,
+      "loss_not_worse": true,
+      "comparable_qps": true
+    },
+    "accepted": false
+  },
+  "direct-a": {
+    "bind": {
+      "trials": 5,
+      "p95_ms": 12.862372,
+      "p95_range_ms": [
+        12.286205,
+        24.910757
+      ],
+      "qps": 4998.619314363874,
+      "sent": 250000,
+      "losses": 75,
+      "unique_p95_ms": 34.995236,
+      "repeated_p95_ms": 10.962715,
+      "all_dnssec_checks_pass": true
+    },
+    "baseline-bin": {
+      "trials": 5,
+      "p95_ms": 12.476303,
+      "p95_range_ms": [
+        10.628763,
+        21.542968
+      ],
+      "qps": 4998.796057465345,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 29.855994,
+      "repeated_p95_ms": 10.846467,
+      "all_dnssec_checks_pass": true
+    },
+    "candidate": {
+      "trials": 5,
+      "p95_ms": 12.198452,
+      "p95_range_ms": [
+        10.419587,
+        23.38897
+      ],
+      "qps": 4999.689748752362,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 25.862929,
+      "repeated_p95_ms": 10.332602,
+      "all_dnssec_checks_pass": true
+    },
+    "checks": {
+      "full_trials": true,
+      "twenty_percent_lower_than_bind": false,
+      "lower_than_v073": true,
+      "loss_not_worse": true,
+      "comparable_qps": true
+    },
+    "accepted": false
+  },
+  "direct-b": {
+    "bind": {
+      "trials": 5,
+      "p95_ms": 11.861288,
+      "p95_range_ms": [
+        9.996341,
+        14.951256
+      ],
+      "qps": 4997.126900389483,
+      "sent": 250000,
+      "losses": 92,
+      "unique_p95_ms": 25.651487,
+      "repeated_p95_ms": 9.14444,
+      "all_dnssec_checks_pass": true
+    },
+    "baseline-bin": {
+      "trials": 5,
+      "p95_ms": 10.713664,
+      "p95_range_ms": [
+        9.620768,
+        20.483586
+      ],
+      "qps": 4999.049322791805,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 20.416635,
+      "repeated_p95_ms": 9.074776,
+      "all_dnssec_checks_pass": true
+    },
+    "candidate": {
+      "trials": 5,
+      "p95_ms": 9.718799,
+      "p95_range_ms": [
+        7.889355,
+        15.566653
+      ],
+      "qps": 4999.972524150986,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 18.954498,
+      "repeated_p95_ms": 8.357442,
+      "all_dnssec_checks_pass": true
+    },
+    "checks": {
+      "full_trials": true,
+      "twenty_percent_lower_than_bind": false,
+      "lower_than_v073": true,
+      "loss_not_worse": true,
+      "comparable_qps": true
+    },
+    "accepted": false
+  },
+  "workers-a": {
+    "bind": {
+      "trials": 5,
+      "p95_ms": 11.87096,
+      "p95_range_ms": [
+        7.858353,
+        13.156778
+      ],
+      "qps": 4999.559065388096,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 26.545071,
+      "repeated_p95_ms": 9.32149,
+      "all_dnssec_checks_pass": true
+    },
+    "baseline-bin": {
+      "trials": 5,
+      "p95_ms": 13.41243,
+      "p95_range_ms": [
+        8.05134,
+        14.229226
+      ],
+      "qps": 4997.5652117164345,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 27.163658,
+      "repeated_p95_ms": 11.910722,
+      "all_dnssec_checks_pass": true
+    },
+    "candidate": {
+      "trials": 5,
+      "p95_ms": 10.20094,
+      "p95_range_ms": [
+        9.690627,
+        12.389665
+      ],
+      "qps": 4998.302640401594,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 22.3335,
+      "repeated_p95_ms": 8.873423,
+      "all_dnssec_checks_pass": true
+    },
+    "checks": {
+      "full_trials": true,
+      "twenty_percent_lower_than_bind": false,
+      "lower_than_v073": true,
+      "loss_not_worse": true,
+      "comparable_qps": true
+    },
+    "accepted": false
+  },
+  "workers-b": {
+    "bind": {
+      "trials": 5,
+      "p95_ms": 11.24066,
+      "p95_range_ms": [
+        9.888044,
+        13.036768
+      ],
+      "qps": 4999.290339737835,
+      "sent": 250000,
+      "losses": 8,
+      "unique_p95_ms": 24.44093,
+      "repeated_p95_ms": 8.832482,
+      "all_dnssec_checks_pass": true
+    },
+    "baseline-bin": {
+      "trials": 5,
+      "p95_ms": 9.859879,
+      "p95_range_ms": [
+        7.101281,
+        17.149856
+      ],
+      "qps": 4999.261801503498,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 18.936832,
+      "repeated_p95_ms": 8.209425,
+      "all_dnssec_checks_pass": true
+    },
+    "candidate": {
+      "trials": 5,
+      "p95_ms": 11.118732,
+      "p95_range_ms": [
+        8.513854,
+        12.507399
+      ],
+      "qps": 4999.648780172806,
+      "sent": 250000,
+      "losses": 0,
+      "unique_p95_ms": 22.517887,
+      "repeated_p95_ms": 9.465853,
+      "all_dnssec_checks_pass": true
+    },
+    "checks": {
+      "full_trials": true,
+      "twenty_percent_lower_than_bind": false,
+      "lower_than_v073": false,
+      "loss_not_worse": true,
+      "comparable_qps": true
+    },
+    "accepted": false
+  }
+}

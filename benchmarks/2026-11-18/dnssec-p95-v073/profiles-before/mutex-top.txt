@@ -1,0 +1,43 @@
+File: candidate-profile
+Build ID: 028aab824102e311df54bed7384396eafaaa324f
+Type: delay
+Time: 2026-11-18 19:33:43 MSK
+Showing nodes accounting for 54.15ms, 99.94% of 54.18ms total
+Dropped 66 nodes (cum <= 0.27ms)
+Showing top 35 nodes out of 102
+      flat  flat%   sum%        cum   cum%
+   22.23ms 41.03% 41.03%    38.64ms 71.31%  sync.(*RWMutex).Unlock
+   17.33ms 31.98% 73.01%    17.33ms 31.98%  sync.(*Mutex).Unlock (partial-inline)
+    9.72ms 17.95% 90.96%     9.72ms 17.95%  runtime.unlock (inline)
+    4.86ms  8.98% 99.94%     4.86ms  8.98%  sync.(*RWMutex).RUnlock (inline)
+         0     0% 99.94%     2.33ms  4.30%  _.goready.func1
+         0     0% 99.94%    46.43ms 85.70%  gdns/internal/core.(*Engine).AnswerAs
+         0     0% 99.94%    46.43ms 85.70%  gdns/internal/core.(*Engine).Resolve
+         0     0% 99.94%    46.32ms 85.50%  gdns/internal/core.(*Engine).Resolve.func2
+         0     0% 99.94%    48.77ms 90.00%  gdns/internal/core.(*Engine).ServeDNS
+         0     0% 99.94%    48.77ms 90.00%  gdns/internal/core.(*Engine).ServeDNSAs
+         0     0% 99.94%        2ms  3.70%  gdns/internal/core.(*cache).put
+         0     0% 99.94%        2ms  3.70%  gdns/internal/core.(*cache).put.deferwrap1
+         0     0% 99.94%     0.41ms  0.76%  gdns/internal/core.exchange
+         0     0% 99.94%     0.41ms  0.76%  gdns/internal/core.lookup
+         0     0% 99.94%     2.33ms  4.30%  gdns/internal/core.writeUDPReply
+         0     0% 99.94%    44.11ms 81.41%  gdns/internal/dnssec.(*Validator).Validate
+         0     0% 99.94%    44.11ms 81.41%  gdns/internal/dnssec.(*validationRun).answer
+         0     0% 99.94%     6.51ms 12.02%  gdns/internal/dnssec.(*validationRun).buildState
+         0     0% 99.94%    44.11ms 81.41%  gdns/internal/dnssec.(*validationRun).state
+         0     0% 99.94%    43.16ms 79.65%  gdns/internal/dnssec.(*validationRun).state.func1
+         0     0% 99.94%     0.50ms  0.93%  gdns/internal/transport.(*packetUDPConn).ReadFrom
+         0     0% 99.94%     2.33ms  4.30%  gdns/internal/transport.(*packetUDPConn).WriteTo
+         0     0% 99.94%    48.77ms 90.00%  gdns/internal/transport.udpHandler.func1
+         0     0% 99.94%     0.41ms  0.76%  github.com/miekg/dns.(*Client).ExchangeContext
+         0     0% 99.94%     0.41ms  0.76%  github.com/miekg/dns.(*Client).ExchangeWithConnContext
+         0     0% 99.94%     0.29ms  0.54%  github.com/miekg/dns.(*Conn).Read
+         0     0% 99.94%     0.29ms  0.54%  github.com/miekg/dns.(*Conn).ReadMsg
+         0     0% 99.94%     0.29ms  0.54%  github.com/miekg/dns.(*Conn).ReadMsgHeader
+         0     0% 99.94%     0.52ms  0.96%  github.com/miekg/dns.(*Server).ActivateAndServe
+         0     0% 99.94%     0.50ms  0.93%  github.com/miekg/dns.(*Server).readPacketConn
+         0     0% 99.94%    48.77ms 90.00%  github.com/miekg/dns.(*Server).serveDNS
+         0     0% 99.94%     0.52ms  0.96%  github.com/miekg/dns.(*Server).serveUDP
+         0     0% 99.94%    44.42ms 81.99%  github.com/miekg/dns.(*Server).serveUDP.gowrap2
+         0     0% 99.94%    48.77ms 90.00%  github.com/miekg/dns.(*Server).serveUDPPacket
+         0     0% 99.94%     2.33ms  4.30%  github.com/miekg/dns.(*response).Write

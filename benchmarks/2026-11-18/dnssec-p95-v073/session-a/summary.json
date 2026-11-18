@@ -1,0 +1,16 @@
+{
+  "mixed": {
+    "bind": {
+      "p95_ms": 9.474866,
+      "losses": 18
+    },
+    "baseline-bin": {
+      "p95_ms": 10.411542,
+      "losses": 0
+    },
+    "candidate": {
+      "p95_ms": 11.830242,
+      "losses": 0
+    }
+  }
+}

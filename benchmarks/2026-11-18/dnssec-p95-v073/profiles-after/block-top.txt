@@ -1,0 +1,30 @@
+File: candidate-profile
+Build ID: 41939cf975de7c7b4f9ac7658a6a3ba1fa689bd5
+Type: delay
+Time: 2026-11-18 19:39:12 MSK
+Showing nodes accounting for 36.63s, 99.93% of 36.66s total
+Dropped 15 nodes (cum <= 0.18s)
+      flat  flat%   sum%        cum   cum%
+       19s 51.82% 51.82%        19s 51.82%  runtime.selectgo
+    17.64s 48.11% 99.93%     17.64s 48.11%  internal/poll.(*fdMutex).rwlock
+         0     0% 99.93%     17.64s 48.12%  gdns/internal/core.(*Engine).ServeDNS
+         0     0% 99.93%     17.64s 48.12%  gdns/internal/core.(*Engine).ServeDNSAs
+         0     0% 99.93%     17.64s 48.11%  gdns/internal/core.writeUDPReply
+         0     0% 99.93%         5s 13.64%  gdns/internal/telemetry.(*Monitor).Run
+         0     0% 99.93%     17.64s 48.11%  gdns/internal/transport.(*packetUDPConn).WriteTo
+         0     0% 99.93%     17.64s 48.12%  gdns/internal/transport.udpHandler.func1
+         0     0% 99.93%         7s 19.10%  gdns/internal/web.(*Server).RunFeeds
+         0     0% 99.93%         7s 19.09%  gdns/internal/web.(*Server).RunSecondaries
+         0     0% 99.93%     17.64s 48.12%  github.com/miekg/dns.(*Server).serveDNS
+         0     0% 99.93%     17.64s 48.12%  github.com/miekg/dns.(*Server).serveUDP.gowrap2
+         0     0% 99.93%     17.64s 48.12%  github.com/miekg/dns.(*Server).serveUDPPacket
+         0     0% 99.93%     17.64s 48.11%  github.com/miekg/dns.(*response).Write
+         0     0% 99.93%     17.64s 48.12%  github.com/miekg/dns.HandlerFunc.ServeDNS
+         0     0% 99.93%     17.64s 48.11%  internal/poll.(*FD).WriteMsgInet4
+         0     0% 99.93%     17.64s 48.11%  internal/poll.(*FD).writeLock (inline)
+         0     0% 99.93%         7s 19.09%  main.run.func6
+         0     0% 99.93%         7s 19.10%  main.run.func7
+         0     0% 99.93%         5s 13.64%  main.run.gowrap4
+         0     0% 99.93%     17.64s 48.11%  net.(*UDPConn).WriteMsgUDPAddrPort
+         0     0% 99.93%     17.64s 48.11%  net.(*UDPConn).writeMsgAddrPort
+         0     0% 99.93%     17.64s 48.11%  net.(*netFD).writeMsgInet4

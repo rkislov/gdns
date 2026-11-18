@@ -1,0 +1,44 @@
+File: candidate-profile
+Build ID: 028aab824102e311df54bed7384396eafaaa324f
+Type: cpu
+Time: 2026-11-18 19:33:35 MSK
+Duration: 8s, Total samples = 7.01s (87.60%)
+Showing nodes accounting for 2.25s, 32.10% of 7.01s total
+Dropped 334 nodes (cum <= 0.04s)
+Showing top 35 nodes out of 268
+      flat  flat%   sum%        cum   cum%
+     0.01s  0.14%  0.14%      5.62s 80.17%  github.com/miekg/dns.(*Server).serveUDPPacket
+         0     0%  0.14%      5.55s 79.17%  github.com/miekg/dns.(*Server).serveDNS
+     0.02s  0.29%  0.43%      5.28s 75.32%  github.com/miekg/dns.HandlerFunc.ServeDNS
+     0.01s  0.14%  0.57%      5.26s 75.04%  gdns/internal/core.(*Engine).ServeDNS
+         0     0%  0.57%      5.26s 75.04%  gdns/internal/transport.udpHandler.func1
+         0     0%  0.57%      5.25s 74.89%  gdns/internal/core.(*Engine).ServeDNSAs
+     0.01s  0.14%  0.71%      4.11s 58.63%  gdns/internal/core.(*Engine).AnswerAs
+     0.01s  0.14%  0.86%      4.07s 58.06%  gdns/internal/core.(*Engine).Resolve
+     0.01s  0.14%     1%      3.75s 53.50%  golang.org/x/sync/singleflight.(*Group).Do
+         0     0%     1%      3.73s 53.21%  golang.org/x/sync/singleflight.(*Group).doCall
+     0.01s  0.14%  1.14%      3.72s 53.07%  golang.org/x/sync/singleflight.(*Group).doCall.func2
+     0.01s  0.14%  1.28%      3.71s 52.92%  gdns/internal/core.(*Engine).Resolve.func2
+         0     0%  1.28%      2.84s 40.51%  gdns/internal/dnssec.(*Validator).Validate
+     0.02s  0.29%  1.57%      2.82s 40.23%  gdns/internal/dnssec.(*validationRun).answer
+     2.06s 29.39% 30.96%      2.06s 29.39%  internal/runtime/syscall/linux.Syscall6
+     0.01s  0.14% 31.10%      1.97s 28.10%  gdns/internal/dnssec.(*validationRun).state
+         0     0% 31.10%      1.93s 27.53%  gdns/internal/dnssec.(*validationRun).state.func1
+         0     0% 31.10%      1.91s 27.25%  gdns/internal/dnssec.(*validationRun).buildState
+     0.02s  0.29% 31.38%      1.75s 24.96%  syscall.RawSyscall6
+         0     0% 31.38%      1.70s 24.25%  gdns/internal/core.exchange
+         0     0% 31.38%      1.70s 24.25%  gdns/internal/core.lookup
+     0.01s  0.14% 31.53%      1.69s 24.11%  gdns/internal/dnssec.(*validationRun).verify
+         0     0% 31.53%      1.68s 23.97%  github.com/semihalev/sdns/middleware/resolver/dnssec.VerifyRRSIGWithWork (inline)
+         0     0% 31.53%      1.68s 23.97%  github.com/semihalev/sdns/middleware/resolver/dnssec.verifyRRSIGWithWork
+     0.01s  0.14% 31.67%      1.67s 23.82%  github.com/miekg/dns.(*Client).ExchangeContext
+         0     0% 31.67%      1.65s 23.54%  syscall.Syscall
+     0.01s  0.14% 31.81%      1.63s 23.25%  github.com/semihalev/sdns/middleware/resolver/dnssec.verifyOneSigWithWork
+         0     0% 31.81%      1.54s 21.97%  github.com/semihalev/sdns/middleware/resolver/dnssec.runSignatureVerification
+         0     0% 31.81%      1.53s 21.83%  github.com/semihalev/sdns/middleware/resolver/dnssec.cryptoVerify
+         0     0% 31.81%      1.53s 21.83%  github.com/semihalev/sdns/middleware/resolver/dnssec.verifySignature
+     0.01s  0.14% 31.95%      1.43s 20.40%  github.com/semihalev/sdns/middleware/resolver/dnssec.verifyECDSASignature
+         0     0% 31.95%      1.29s 18.40%  crypto/ecdsa.Verify
+         0     0% 31.95%      1.23s 17.55%  crypto/ecdsa.VerifyASN1
+         0     0% 31.95%      1.22s 17.40%  crypto/ecdsa.verifyFIPS[go.shape.*crypto/internal/fips140/nistec.P256Point]
+     0.01s  0.14% 32.10%      1.21s 17.26%  crypto/internal/fips140/ecdsa.Verify[go.shape.*crypto/internal/fips140/nistec.P256Point]

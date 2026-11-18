@@ -1,0 +1,44 @@
+File: candidate-profile
+Build ID: 028aab824102e311df54bed7384396eafaaa324f
+Type: cpu
+Time: 2026-11-18 19:33:35 MSK
+Duration: 8s, Total samples = 7.01s (87.60%)
+Showing nodes accounting for 4.38s, 62.48% of 7.01s total
+Dropped 334 nodes (cum <= 0.04s)
+Showing top 35 nodes out of 268
+      flat  flat%   sum%        cum   cum%
+     2.06s 29.39% 29.39%      2.06s 29.39%  internal/runtime/syscall/linux.Syscall6
+     0.46s  6.56% 35.95%      0.46s  6.56%  p256MulInternal
+     0.26s  3.71% 39.66%      0.26s  3.71%  p256SqrInternal
+     0.13s  1.85% 41.51%      0.29s  4.14%  runtime.pcvalue
+     0.12s  1.71% 43.22%      0.12s  1.71%  runtime.nextFreeFast (inline)
+     0.11s  1.57% 44.79%      0.13s  1.85%  runtime.step
+     0.10s  1.43% 46.22%      0.60s  8.56%  crypto/internal/fips140/nistec.p256PointDoubleAsm
+     0.09s  1.28% 47.50%      0.09s  1.28%  runtime.memmove
+     0.08s  1.14% 48.64%      0.08s  1.14%  crypto/internal/fips140/nistec.p256OrdSqr
+     0.08s  1.14% 49.79%      0.09s  1.28%  runtime.findfunc
+     0.06s  0.86% 50.64%      0.11s  1.57%  runtime.(*stkframe).getStackMap
+     0.06s  0.86% 51.50%      0.06s  0.86%  runtime.futex
+     0.05s  0.71% 52.21%      0.05s  0.71%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+     0.05s  0.71% 52.92%      0.05s  0.71%  runtime.spanClass.sizeclass
+     0.05s  0.71% 53.64%      0.06s  0.86%  strings.Map
+     0.04s  0.57% 54.21%      0.04s  0.57%  crypto/internal/fips140/nistec.p256SelectAffine
+     0.04s  0.57% 54.78%      0.04s  0.57%  crypto/internal/fips140/nistec.p256Sqr
+     0.04s  0.57% 55.35%      0.04s  0.57%  crypto/internal/fips140/sha256.blockGeneric
+     0.04s  0.57% 55.92%      0.05s  0.71%  github.com/miekg/dns.packDomainName
+     0.04s  0.57% 56.49%      0.04s  0.57%  p256SubInternal
+     0.04s  0.57% 57.06%      0.05s  0.71%  runtime.casgstatus
+     0.04s  0.57% 57.63%      0.05s  0.71%  runtime.exitsyscall
+     0.04s  0.57% 58.20%      0.04s  0.57%  runtime.stackfree
+     0.03s  0.43% 58.63%      0.14s  2.00%  crypto/internal/fips140/nistec.p256PointAddAffineAsm
+     0.03s  0.43% 59.06%      0.18s  2.57%  crypto/internal/fips140/nistec.p256PointAddAsm
+     0.03s  0.43% 59.49%      0.04s  0.57%  runtime.execute
+     0.03s  0.43% 59.91%      0.05s  0.71%  runtime.mallocgcSmallNoScanSC4
+     0.03s  0.43% 60.34%      0.05s  0.71%  runtime.mallocgcSmallScanNoHeaderSC4
+     0.03s  0.43% 60.77%      0.04s  0.57%  runtime.netpollblock
+     0.02s  0.29% 61.06%      0.05s  0.71%  crypto/internal/fips140/ecdsa.NewPublicKey[go.shape.*crypto/internal/fips140/nistec.P256Point]
+     0.02s  0.29% 61.34%      2.82s 40.23%  gdns/internal/dnssec.(*validationRun).answer
+     0.02s  0.29% 61.63%      0.61s  8.70%  github.com/miekg/dns.(*Client).ExchangeWithConnContext
+     0.02s  0.29% 61.91%      0.50s  7.13%  github.com/miekg/dns.(*Server).readPacketConn
+     0.02s  0.29% 62.20%      1.04s 14.84%  github.com/miekg/dns.(*response).Write
+     0.02s  0.29% 62.48%      5.28s 75.32%  github.com/miekg/dns.HandlerFunc.ServeDNS

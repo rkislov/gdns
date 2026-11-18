@@ -1,0 +1,48 @@
+File: baseline-profile
+Build ID: 424fbb8cf5ef57da7c29ca900abfd6356d7e19db
+Type: delay
+Time: 2026-11-18 19:49:10 MSK
+Showing nodes accounting for 5.89ms, 99.74% of 5.90ms total
+Dropped 31 nodes (cum <= 0.03ms)
+Showing top 40 nodes out of 84
+      flat  flat%   sum%        cum   cum%
+    3.56ms 60.31% 60.31%     3.56ms 60.31%  runtime.unlock (inline)
+    1.72ms 29.08% 89.40%     1.72ms 29.08%  sync.(*Mutex).Unlock (partial-inline)
+    0.61ms 10.35% 99.74%     0.86ms 14.60%  sync.(*RWMutex).Unlock
+         0     0% 99.74%     2.52ms 42.70%  gdns/internal/core.(*Engine).AnswerAs
+         0     0% 99.74%     2.52ms 42.70%  gdns/internal/core.(*Engine).Resolve
+         0     0% 99.74%     2.49ms 42.19%  gdns/internal/core.(*Engine).Resolve.func2
+         0     0% 99.74%     0.06ms  0.96%  gdns/internal/core.(*Engine).Resolve.func2.2
+         0     0% 99.74%     2.52ms 42.70%  gdns/internal/core.(*Engine).ServeDNS
+         0     0% 99.74%     2.52ms 42.70%  gdns/internal/core.(*Engine).ServeDNSAs
+         0     0% 99.74%     0.17ms  2.81%  gdns/internal/core.exchange
+         0     0% 99.74%     0.17ms  2.81%  gdns/internal/core.lookup
+         0     0% 99.74%     2.37ms 40.18%  gdns/internal/dnssec.(*Validator).Validate
+         0     0% 99.74%     2.37ms 40.18%  gdns/internal/dnssec.(*validationRun).answer
+         0     0% 99.74%     0.06ms  0.96%  gdns/internal/dnssec.(*validationRun).buildState
+         0     0% 99.74%     0.06ms  0.96%  gdns/internal/dnssec.(*validationRun).query
+         0     0% 99.74%     2.37ms 40.18%  gdns/internal/dnssec.(*validationRun).state
+         0     0% 99.74%     0.91ms 15.40%  gdns/internal/dnssec.(*validationRun).state.func1
+         0     0% 99.74%     0.26ms  4.38%  gdns/internal/transport.(*packetUDPConn).ReadFrom
+         0     0% 99.74%     2.52ms 42.70%  gdns/internal/transport.udpHandler.func1
+         0     0% 99.74%     0.17ms  2.81%  github.com/miekg/dns.(*Client).ExchangeContext
+         0     0% 99.74%     0.17ms  2.81%  github.com/miekg/dns.(*Client).ExchangeWithConnContext
+         0     0% 99.74%     0.17ms  2.81%  github.com/miekg/dns.(*Conn).Read
+         0     0% 99.74%     0.17ms  2.81%  github.com/miekg/dns.(*Conn).ReadMsg
+         0     0% 99.74%     0.17ms  2.81%  github.com/miekg/dns.(*Conn).ReadMsgHeader
+         0     0% 99.74%     0.33ms  5.61%  github.com/miekg/dns.(*Server).ActivateAndServe
+         0     0% 99.74%     0.26ms  4.38%  github.com/miekg/dns.(*Server).readPacketConn
+         0     0% 99.74%     2.52ms 42.70%  github.com/miekg/dns.(*Server).serveDNS
+         0     0% 99.74%     0.33ms  5.61%  github.com/miekg/dns.(*Server).serveUDP
+         0     0% 99.74%     2.33ms 39.43%  github.com/miekg/dns.(*Server).serveUDP.gowrap2
+         0     0% 99.74%     2.52ms 42.70%  github.com/miekg/dns.(*Server).serveUDPPacket
+         0     0% 99.74%     2.52ms 42.70%  github.com/miekg/dns.HandlerFunc.ServeDNS
+         0     0% 99.74%     0.26ms  4.38%  github.com/miekg/dns.defaultReader.ReadPacketConn
+         0     0% 99.74%     2.49ms 42.24%  golang.org/x/sync/singleflight.(*Group).Do
+         0     0% 99.74%     2.49ms 42.22%  golang.org/x/sync/singleflight.(*Group).doCall
+         0     0% 99.74%     0.60ms 10.16%  golang.org/x/sync/singleflight.(*Group).doCall.func1
+         0     0% 99.74%     2.49ms 42.19%  golang.org/x/sync/singleflight.(*Group).doCall.func2
+         0     0% 99.74%     0.17ms  2.81%  internal/poll.(*FD).Read
+         0     0% 99.74%     0.26ms  4.38%  internal/poll.(*FD).ReadMsgInet4
+         0     0% 99.74%     0.17ms  2.81%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 99.74%     0.33ms  5.61%  main.run.func9

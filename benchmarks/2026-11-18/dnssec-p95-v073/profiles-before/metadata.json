@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "75e50dc49338dda2430e1b6d76a63edb090b13bd",
+  "candidate_source": {
+    "candidate_tags": "gdns_udp_addrport",
+    "baseline_tags": "gdns_udp_addrport",
+    "baseline_commit": "75e50dc49338dda2430e1b6d76a63edb090b13bd",
+    "candidate_commit": "761fa5f2d0b9802c8acfe967231f50919f5e25c1",
+    "candidate_diff": "",
+    "go_version": "go version go1.27.0 darwin/arm64",
+    "candidate_untracked_sources": {}
+  },
+  "resolver_cpus": "0,1",
+  "client_cpus": "2",
+  "fixture_cpus": "2",
+  "workers": 2,
+  "resolver_procs": 2,
+  "dnssec": true,
+  "request_do": false,
+  "request_ad": true,
+  "fixture_shares_resolver_cpu": false,
+  "bind_comparison": false,
+  "profiling": true,
+  "runner_sha256": "b025a47bc7ac3a66b7eee62ceed1e52b2e4d6e80218e6ce1d9b2e153c7a0ced7",
+  "requested_mode": null,
+  "local_port_base": 22700,
+  "repeats": 1,
+  "seconds": 15,
+  "sha256": {
+    "baseline-bin": "d5aeb0d862895acf2141cbe786353971b91e3a408730d7b6b73656833e1a6096",
+    "candidate": "8604e343f503a7adb75b72f9e70878fe64f6e78b555c23f06fdec651aba71026",
+    "load": "1899a73821b484288d2214b2bdf233a11c451de4d917ae855302d86c3a1a5fae",
+    "fixture": "433577197779464fc2a7f6cb27d64e2cfabb37054a116ba2f8f261f28b94eb12"
+  }
+}

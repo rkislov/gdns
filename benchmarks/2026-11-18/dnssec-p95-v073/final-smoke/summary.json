@@ -1,0 +1,32 @@
+{
+  "warm": {
+    "baseline-bin": {
+      "p95_ms": 3.34312,
+      "losses": 0
+    },
+    "candidate": {
+      "p95_ms": 3.139886,
+      "losses": 0
+    }
+  },
+  "mixed": {
+    "baseline-bin": {
+      "p95_ms": 10.865132,
+      "losses": 0
+    },
+    "candidate": {
+      "p95_ms": 8.816525,
+      "losses": 0
+    }
+  },
+  "miss": {
+    "baseline-bin": {
+      "p95_ms": 10.906234,
+      "losses": 0
+    },
+    "candidate": {
+      "p95_ms": 13.551594,
+      "losses": 0
+    }
+  }
+}
