@@ -5,3 +5,14 @@
 @theme { --color-ink: #101c2c; --color-muted: #748298; --color-accent: #087f73; }
 @layer base { body { @apply bg-slate-50 text-ink antialiased; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } button { @apply cursor-pointer; } input,select,textarea { @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-teal-100; } label { @apply mb-1.5 block text-sm font-medium text-slate-600; } h2 { @apply text-xl font-semibold tracking-tight; } }
 @layer components { .card { @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm; } .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50; } .secondary { @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50; } .danger { @apply text-sm font-medium text-red-600 hover:text-red-800; } .nav { @apply rounded-lg px-4 py-3 text-left text-sm font-medium text-slate-400 hover:bg-white/5 hover:text-white; } .nav.active { @apply bg-teal-400/10 text-teal-300; } .badge { @apply rounded-md bg-teal-50 px-2 py-1 text-xs font-medium text-teal-700; } .field { @apply space-y-1; } .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; } }
+
+@layer components {
+ .section-nav { @apply flex flex-wrap gap-2 mb-5 border-b border-slate-200 pb-4; }
+ .section-nav button { @apply rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-accent; }
+ .section-nav button[aria-pressed="true"] { @apply bg-teal-50 text-accent; }
+ .compact-details { @apply rounded-xl border border-slate-200 bg-white p-4; }
+ .compact-details > summary { @apply cursor-pointer text-sm font-semibold text-slate-600; }
+ .compact-details > form { @apply mt-4 mb-0 max-w-none border-0 p-0 shadow-none; }
+ .settings-save { @apply flex flex-wrap items-center gap-3 border-t border-slate-200 pt-5; }
+}
+[hidden] { display: none !important; }
