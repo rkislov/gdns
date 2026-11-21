@@ -128,8 +128,7 @@ CGO_ENABLED=0 go build -tags gdns_udp_addrport,gdns_udp_direct \
 
 [Открыть полный экран обзора](docs/images/overview-full.png).
 
-<details>
-<summary>DNS-зоны и редактор split-записей</summary>
+### DNS-зоны и редактор split-записей
 
 Список зон с типом, сетями клиентов и действиями управления:
 
@@ -139,24 +138,15 @@ CGO_ENABLED=0 go build -tags gdns_udp_addrport,gdns_udp_direct \
 
 ![Редактор зоны: общие записи, split DNS и настройки AXFR](docs/images/split-zone.png)
 
-</details>
-
-<details>
-<summary>Фиды и блокировки</summary>
+### Фиды и блокировки
 
 ![Фиды: офлайн-список и выключенный пример подписки Security Feed](docs/images/feeds.png)
 
-</details>
-
-<details>
-<summary>Журнал запросов с пагинацией</summary>
+### Журнал запросов с пагинацией
 
 ![Журнал DNS-запросов: домен, клиент, результат и время обработки](docs/images/logs.png)
 
-</details>
-
-<details>
-<summary>Настройки DNSSEC, RFC 5011 и шифрования</summary>
+### Настройки DNSSEC, RFC 5011 и шифрования
 
 Настройки разделены на резолвер, DNSSEC, корневые ключи и сеть/TLS. Введённые значения сохраняются при переключении разделов до общей отправки формы.
 
@@ -164,18 +154,13 @@ CGO_ENABLED=0 go build -tags gdns_udp_addrport,gdns_udp_direct \
 
 ![Состояние и автоматическое обновление корневых ключей](docs/images/root-keys.png)
 
-</details>
-
-<details>
-<summary>Локальные пользователи и доменная авторизация</summary>
+### Локальные пользователи и доменная авторизация
 
 Аккаунт, локальные пользователи и домен открываются отдельными разделами. Расширенные настройки LDAP и проверка подключения раскрываются по необходимости.
 
 ![Локальные пользователи](docs/images/users.png)
 
 ![Параметры подключения LDAP / Active Directory](docs/images/access.png)
-
-</details>
 
 ## Зоны и split DNS
 
